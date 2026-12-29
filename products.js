@@ -3,7 +3,8 @@
 // price: ""    = кнопка «Узнать цену». Напишите "850 TMT", и появится цена.
 // img: файлы из папки img, можно несколько: ["a.jpg","b.jpg"]
 // who: "a" взрослым, "k" детям, "" всем.  cat: r ракетки, s обувь, t струны, b мячи, x аксессуары
-window.SHOP = { name: "TennisTM", phone: "+993 65 87 22 36", days: 10 };
+// phone: менеджер по продажам (заказы и цены), partner: номер для сотрудничества
+window.SHOP = { name: "TennisTM", phone: "+993 65 50 10 21", partner: "+993 65 87 22 36", days: 10 };
 window.ITEMS = [
  // ---------- В наличии (временный список, проверить перед открытием) ----------
  {id:"wilson-blade-98-v10", stock:true, price:"", cat:"r", who:"a", brand:"Wilson", name:"Blade 98 V10", img:["blade.jpg","blade-2.jpg","blade-3.jpg"],
