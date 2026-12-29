@@ -61,40 +61,76 @@ dl{margin:14px 0;display:grid;grid-template-columns:auto 1fr;gap:0}dt,dd{margin:
 .act{display:grid;gap:8px}.act .go{width:100%}.go.alt{background:var(--tint)}.mg{margin:0;text-align:center;font-size:14px;color:var(--mut)}
 .x{position:sticky;float:right;top:10px;right:10px;margin:0 10px -44px 0;z-index:1;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:24px;line-height:1;box-shadow:0 1px 6px #0003}
 #sent{margin-top:12px;background:var(--tint);border-radius:12px;padding:12px 14px}#sent pre{margin:8px 0 0;white-space:pre-wrap;font:inherit;user-select:all}
+.pick{display:inline-flex;align-items:center;gap:10px;border:2px solid #fff;background:none;color:#fff;border-radius:12px;min-height:52px;padding:8px 18px;font-weight:700;margin-bottom:28px;text-align:left}
+.links{display:flex;flex-wrap:wrap;gap:0 20px;align-content:start}.links a{color:#fff;font-weight:600;padding-block:10px}
+.new{position:absolute;top:8px;left:8px;background:var(--ball);color:var(--ink);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700;z-index:1}
+section[id]{scroll-margin-top:70px}
+.sz{padding-block:40px}.sz h2{margin-bottom:16px}.sz details{border-top:1px solid var(--line)}.sz details:last-of-type{border-bottom:1px solid var(--line)}
+.sz summary{cursor:pointer;font-size:19px;font-weight:700;padding:16px 0;min-height:56px}.sz p{margin:0 0 12px;max-width:62ch}
+.tw{display:grid;gap:8px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));padding-bottom:20px}
+table{border-collapse:collapse;width:100%;align-self:start}caption{text-align:left;font-weight:700;padding:8px 0}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:14px}td:first-child{font-weight:700}
+.str{background:var(--tint)}.str .in{padding-block:36px;display:grid;gap:20px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}.str p{margin:0;max-width:52ch}.str .go{width:100%}
+.ab{padding-block:40px;display:grid;gap:28px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.ab p{margin:0 0 10px;max-width:58ch}.ab h3{margin:0 0 8px;font-size:20px}.ab .en{border-left:3px solid var(--clay);padding-left:20px}.ab a{color:var(--clay);font-weight:700;white-space:nowrap}
+#q{width:min(560px,100%)}#qb{padding:22px 20px 24px}#qb h2{font-size:26px;padding-right:48px}#qb .o{display:grid;gap:8px;margin-top:16px}
+#qb .o button{border:1px solid #c9a596;background:#fff;border-radius:12px;min-height:56px;padding:10px 16px;text-align:left;font-weight:600}#qb .o button:hover{background:var(--tint)}
+#qb .s{color:var(--mut);margin:0 0 4px;font-size:14px}#qb .r{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left}
+#qb .r .ph{border-radius:8px}#qb .r small,#qb .r i{display:block;color:var(--mut);font-size:14px;font-style:normal}#qb .r b{font-size:17px}#qb .bk{border:0;background:none;padding:12px 0;font-weight:600;color:var(--clay)}
 </style></head><body>
 <header><svg viewBox="0 0 700 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 420 210 96H700V420Z" fill="#d1613b"/><g fill="none" stroke="#fff" stroke-width="8"><path d="M0 420 210 96H700M120 420 296 96M196 280H700"/></g><ellipse cx="500" cy="300" rx="84" ry="14" fill="#5c1d0a" opacity=".45"/><circle cx="482" cy="210" r="78" fill="#e2ef3f"/><path d="M410 180Q482 210 448 280M554 240Q482 210 516 140" stroke="#fff" stroke-width="7" fill="none"/></svg>
 <div class="in"><div class="bar"><span class="logo">TennisTM</span><div class="lang" role="group" aria-label="Язык / Dil"><button id="ru" type="button">RU</button><button id="tm" type="button">TM</button></div></div>
 <h1 data-t="h1"></h1><p data-t="sub"></p>
+<button class="pick" id="pick" type="button" data-t="pick"></button>
 <div class="modes"><button id="mS" type="button"><b data-t="stock"></b><span data-t="stockS"></span></button><button id="mO" type="button"><b data-t="order"></b><span data-t="orderS"></span></button></div></div></header>
-<div class="filt"><div class="in chips" id="cats"></div></div>
-<main class="in"><div class="sel"><select id="who"></select><select id="brand"></select><span id="n" role="status"></span></div><div class="grid" id="grid"></div></main>
+<div><div class="filt"><div class="in chips" id="cats"></div></div>
+<main class="in"><div class="sel"><select id="who"></select><select id="brand"></select><span id="n" role="status"></span></div><div class="grid" id="grid"></div></main></div>
 <section class="any"><div class="in"><div><h2 data-t="anyH"></h2><p data-t="anyP"></p></div><form id="af"><input id="model" autocomplete="off" maxlength="120"><button class="go" data-t="ask"></button><p id="am" role="status"></p></form></div></section>
+<section class="sz in" id="sizes"><h2 data-t="szH"></h2><div id="sz"></div></section>
+<section class="str" id="strings"><div class="in"><div><h2 data-t="stH"></h2><p data-t="stP"></p></div><div><button class="go" id="stB" type="button" data-t="stB"></button><p id="stM" role="status" style="margin-top:12px"></p></div></div></section>
 <section class="how in"><h2 data-t="howH"></h2><ol id="how"></ol></section>
-<footer><div class="in"><div><h2 data-t="ctH"></h2><b data-t="mgr"></b><br><a class="tel" data-tel="phone"></a><p data-t="ctP"></p></div><div><h2 data-t="coH"></h2><p data-t="coP"></p><a class="tel two" data-tel="partner"></a></div></div></footer>
+<section class="ab in" id="about"><div><h2 data-t="abH"></h2><div id="abP"></div></div><div class="en" lang="en"><h3>For brands and partners</h3><p>TennisTM is a tennis shop in Turkmenistan. We sell racquets, shoes, strings, balls and accessories for adults and juniors, with delivery to cities across the country.</p><p>Our customers can get advice from a coach and have their racquets strung. The shop works in Russian and Turkmen.</p><p>We are open to cooperation with tennis brands: <a data-tel="partner"></a></p></div></section>
+<footer><div class="in"><div><h2 data-t="ctH"></h2><b data-t="mgr"></b><br><a class="tel" data-tel="phone"></a><p data-t="ctP"></p></div><div><h2 data-t="coH"></h2><p data-t="coP"></p><a class="tel two" data-tel="partner"></a></div><nav class="links"><a href="#sizes" data-t="szH"></a><a href="#strings" data-t="stH"></a><a href="#about" data-t="abH"></a></nav></div></footer>
+<dialog id="q" aria-labelledby="qh"><button class="x" id="qx" type="button">×</button><div id="qb"></div></dialog>
 <dialog id="d" aria-labelledby="dn"><button class="x" id="x" type="button">×</button><div class="pd" id="pd"></div></dialog>
-<script src="products.js?v=20261229b"></script>
+<script src="products.js?v=20261229c"></script>
 <script>{
 const S=window.SHOP,P=window.ITEMS,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const T={ru:{h1:'Всё для тенниса',sub:'Ракетки, кроссовки, струны и мячи. Есть доставка в другие города.',stock:'В наличии',stockS:'Можно забрать сразу',order:'Под заказ',orderS:`Привезём за ${S.days} дней`,
+const T={ru:{pick:'Подобрать ракетку за 3 вопроса',nw:'Новинка',szH:'Таблицы размеров',stH:'Натяжка струн',stP:'Натянем струны на вашу ракетку или на новую, которую вы закажете у нас. Поможем выбрать струну и силу натяжения. Цену и срок скажет менеджер.',stB:'Узнать цену натяжки',stMsg:'Здравствуйте! Хочу натянуть струны. Моя ракетка: ',
+abH:'О магазине',ab:['TennisTM продаёт всё для тенниса: ракетки, кроссовки, струны, мячи и аксессуары для взрослых и детей.','Часть товаров есть в наличии, остальное привозим под заказ. Есть доставка в другие города.','Поможем выбрать ракетку и размер, натянем струны. Напишите, если не знаете, с чего начать.'],
+q:{who:'Кому нужна ракетка?',step:'Вопрос',of:'из 3',W:[['a','Взрослому или подростку от 13 лет'],['k','Ребёнку']],lv:'Как вы играете?',L:[[1,'Только начинаю'],[2,'Играю для себя'],[3,'Играю уверенно, бываю на турнирах']],wt:'Что для вас важнее?',N:[['p','Сильный удар'],['c','Точность и контроль'],['s','Вращение мяча'],['l','Чтобы была лёгкой']],
+age:'Сколько лет ребёнку?',A:[[5,'До 6 лет'],[7,'6–7 лет'],[9,'8–9 лет'],[11,'10–12 лет']],tr:'Ребёнок уже занимается теннисом?',R:[[0,'Нет, только начинает'],[1,'Да, уже тренируется']],res:'Вам подойдут',none:'Для этого возраста нужна ракетка 19 или 21 дюйм. На сайте её пока нет, но менеджер подскажет, что можно привезти.',ask:'Спросить менеджера',msg:'Здравствуйте! Нужна детская ракетка 19 или 21 дюйм. Возраст ребёнка: ',tip:'Не уверены? Менеджер поможет выбрать.',again:'Ответить заново'},
+sz:[['Детская ракетка по возрасту','Быстрая проверка: ребёнок стоит и держит ракетку в опущенной руке. Если голова ракетки почти касается пола, размер подходит. Если ребёнок заметно выше или ниже ровесников, возьмите соседний размер.',[['',['Возраст','Размер ракетки'],[['2–3 года','17 дюймов'],['3–4 года','19 дюймов'],['4–6 лет','21 дюйм'],['6–8 лет','23 дюйма'],['8–10 лет','25 дюймов'],['9–11 лет','26 дюймов'],['старше','27 дюймов, взрослая']]]]],
+['Кроссовки по длине стопы','Встаньте на лист бумаги пяткой к стене и отметьте самый длинный палец. Измерьте расстояние в сантиметрах. Меряйте обе ноги вечером и берите больший результат. Таблица Babolat, у других марок размер может немного отличаться.',[['Мужские',['Стопа, см','Размер EU'],'M'],['Женские',['Стопа, см','Размер EU'],'F'],['Детские',['Стопа, см','Размер EU'],'K']]],
+['Толщина ручки ракетки','Раскройте ладонь и измерьте линейкой расстояние от нижней складки ладони до кончика указательного пальца. Если вы между размерами, берите меньший: ручку легко сделать толще намоткой.',[['',['Измерили, мм','Размер ручки'],[['около 105','G1'],['около 108','G2'],['около 111','G3'],['около 114','G4'],['около 117','G5']]]]]],
+grip:'Ручка',height:'Рост ребёнка',surf:'Покрытие',cap:'Вмещает',vol:'Объём',dims:'Габариты',
+h1:'Всё для тенниса',sub:'Ракетки, кроссовки, струны и мячи. Есть доставка в другие города.',stock:'В наличии',stockS:'Можно забрать сразу',order:'Под заказ',orderS:`Привезём за ${S.days} дней`,
 all:'Все',r:'Ракетки',s:'Кроссовки',t:'Струны',b:'Мячи',x:'Аксессуары',whoAll:'Взрослым и детям',a:'Взрослым',k:'Детям',brAll:'Все марки',cnt:'Товаров:',price:'Узнать цену',soon:'Фото скоро будет',
 none:'Здесь пока пусто. Посмотрите другой раздел или напишите модель ниже.',anyH:'Не нашли свою модель?',anyP:`Напишите название, и мы узнаем цену. Привезём авиакарго за ${S.days} дней.`,ph:'Например, Wilson Clash 100',ask:'Узнать цену',
 howH:'Как заказать',how:[['Выберите товар','Откройте карточку и посмотрите параметры.'],['Напишите или позвоните','Кнопка в карточке копирует готовый текст для ИМО.'],['Получите заказ','Есть доставка в другие города, она оплачивается отдельно.']],
 ctH:'Заказы и вопросы',mgr:'Менеджер по продажам',ctP:'Поможет выбрать товар и назовёт цену. Звоните или пишите в ИМО.',coH:'Сотрудничество',coP:'Для магазинов, клубов и тренеров.',buy:'Заказать',call:'Позвонить',close:'Закрыть',copied:'Текст заказа скопирован. Вставьте его в ИМО на номер',manual:'Скопируйте текст и отправьте в ИМО на номер',hi:'Здравствуйте! Хочу заказать:',hi2:'Здравствуйте! Сколько стоит:',shoe:'Мой размер: ',
 weight:'Вес без струн',head:'Голова',balance:'Баланс',pattern:'Струны',length:'Длина',size:'Размер',age:'Возраст',frame:'Рама',color:'Цвет',gauge:'Толщина',reel:'Бобина',pack:'В упаковке',thick:'Толщина'},
-tm:{h1:'Tennis üçin ähli zat',sub:'Raketka, krossowka, kiriş we top. Beýleki şäherlere eltip berýäris.',stock:'Elimizde bar',stockS:'Derrew alyp bolýar',order:'Sargyt bilen',orderS:`${S.days} günde getireris`,
+tm:{pick:'3 sorag bilen raketka saýlamak',nw:'Täze',szH:'Ölçeg tablisalary',stH:'Kiriş çekmek',stP:'Öz raketkaňyza ýa-da bizden sargyt eden täze raketkaňyza kiriş çekeris. Kirişi we çekiş güýjüni saýlamaga kömek ederis. Bahasyny we möhletini menejer aýdar.',stB:'Kiriş çekmegiň bahasyny soramak',stMsg:'Salam! Kiriş çekdirmek isleýärin. Meniň raketkam: ',
+abH:'Dükan barada',ab:['TennisTM tennis üçin ähli zady satýar: ulular we çagalar üçin raketka, krossowka, kiriş, top we esbaplar.','Harytlaryň bir bölegi elimizde bar, galanyny sargyt bilen getirýäris. Beýleki şäherlere eltip berýäris.','Raketka we ölçeg saýlamaga kömek ederis, kiriş çekeris. Nämeden başlamalydygyny bilmeseňiz, bize ýazyň.'],
+q:{who:'Raketka kime gerek?',step:'Sorag',of:'/ 3',W:[['a','Ulular ýa-da 13 ýaşdan uly ýetginjek'],['k','Çaga']],lv:'Siz nähili oýnaýarsyňyz?',L:[[1,'Täze başlaýaryn'],[2,'Özüm üçin oýnaýaryn'],[3,'Ynamly oýnaýaryn, ýaryşlara gatnaşýaryn']],wt:'Siziň üçin näme has möhüm?',N:[['p','Güýçli urgy'],['c','Takyklyk we gözegçilik'],['s','Topuň aýlawy'],['l','Ýeňil bolmagy']],
+age:'Çaga näçe ýaşynda?',A:[[5,'6 ýaşa çenli'],[7,'6–7 ýaş'],[9,'8–9 ýaş'],[11,'10–12 ýaş']],tr:'Çaga eýýäm tennis bilen meşgullanýarmy?',R:[[0,'Ýok, täze başlaýar'],[1,'Hawa, türgenleşýär']],res:'Size laýyk gelýär',none:'Bu ýaş üçin 19 ýa-da 21 dýuým raketka gerek. Saýtda entek ýok, ýöne menejer näme getirip boljakdygyny aýdar.',ask:'Menejerden soramak',msg:'Salam! 19 ýa-da 21 dýuým çagalar raketkasy gerek. Çaganyň ýaşy: ',tip:'Ynamyňyz ýokmy? Menejer saýlamaga kömek eder.',again:'Täzeden jogap bermek'},
+sz:[['Ýaşa görä çagalar raketkasy','Çalt barlag: çaga dik durup, raketkany aşak sallanan elinde saklaýar. Raketkanyň kellesi ýere degere gelse, ölçegi laýyk. Çaga deň-duşlaryndan has uzyn ýa-da gysga bolsa, goňşy ölçegi alyň.',[['',['Ýaşy','Raketkanyň ölçegi'],[['2–3 ýaş','17 dýuým'],['3–4 ýaş','19 dýuým'],['4–6 ýaş','21 dýuým'],['6–8 ýaş','23 dýuým'],['8–10 ýaş','25 dýuým'],['9–11 ýaş','26 dýuým'],['uly','27 dýuým, ulular üçin']]]]],
+['Aýagyň uzynlygyna görä krossowka','Ökjäňizi diwara degrip, kagyzyň üstünde duruň we iň uzyn barmagyňyzy belläň. Aralygy santimetrde ölçäň. Iki aýagy hem agşam ölçäň we uly netijäni alyň. Bu Babolat tablisasy, beýleki markalarda ölçeg az-owlak tapawutlanyp biler.',[['Erkekler',['Aýak, sm','EU ölçegi'],'M'],['Zenanlar',['Aýak, sm','EU ölçegi'],'F'],['Çagalar',['Aýak, sm','EU ölçegi'],'K']]],
+['Raketkanyň tutawajynyň galyňlygy','Eliňizi açyň we aýanyň aşaky çyzygyndan süýem barmagyň ujuna çenli çyzgyç bilen ölçäň. Iki ölçegiň arasynda bolsaňyz, kiçisini alyň: tutawajy sarguç bilen galňatmak aňsat.',[['',['Ölçeg, mm','Tutawaç'],[['105 töweregi','G1'],['108 töweregi','G2'],['111 töweregi','G3'],['114 töweregi','G4'],['117 töweregi','G5']]]]]],
+grip:'Tutawajy',height:'Çaganyň boýy',surf:'Örtügi',cap:'Sygymy',vol:'Göwrümi',dims:'Ölçegleri',
+h1:'Tennis üçin ähli zat',sub:'Raketka, krossowka, kiriş we top. Beýleki şäherlere eltip berýäris.',stock:'Elimizde bar',stockS:'Derrew alyp bolýar',order:'Sargyt bilen',orderS:`${S.days} günde getireris`,
 all:'Hemmesi',r:'Raketkalar',s:'Krossowkalar',t:'Kirişler',b:'Toplar',x:'Esbaplar',whoAll:'Ulular we çagalar',a:'Ulular üçin',k:'Çagalar üçin',brAll:'Ähli markalar',cnt:'Haryt:',price:'Bahasyny soramak',soon:'Surat ýakynda goýlar',
 none:'Bu ýer häzirlikçe boş. Başga bölüme serediň ýa-da aşakda modeli ýazyň.',anyH:'Gözleýän modeliňizi tapmadyňyzmy?',anyP:`Adyny ýazyň, bahasyny anyklarys. Awiakargo bilen ${S.days} günde getireris.`,ph:'Meselem, Wilson Clash 100',ask:'Bahasyny soramak',
 howH:'Nädip sargyt etmeli',how:[['Harydy saýlaň','Kartoçkany açyp, häsiýetlerine serediň.'],['Ýazyň ýa-da jaň ediň','Kartoçkadaky düwme IMO üçin taýýar teksti göçürýär.'],['Sargydyňyzy alyň','Beýleki şäherlere eltip berýäris, eltip bermek aýratyn tölenýär.']],
 ctH:'Sargytlar we soraglar',mgr:'Satuw menejeri',ctP:'Haryt saýlamaga kömek eder we bahasyny aýdar. Jaň ediň ýa-da IMO-da ýazyň.',coH:'Hyzmatdaşlyk',coP:'Dükanlar, klublar we tälimçiler üçin.',buy:'Sargyt etmek',call:'Jaň etmek',close:'Ýapmak',copied:'Sargydyň teksti göçürildi. Ony IMO-da şu belgä iberiň:',manual:'Teksti göçürip, IMO-da şu belgä iberiň:',hi:'Salam! Sargyt etmek isleýärin:',hi2:'Salam! Bahasy näçe:',shoe:'Ölçegim: ',
 weight:'Agramy (kirişsiz)',head:'Kellesi',balance:'Balans',pattern:'Kirişler',length:'Uzynlygy',size:'Ölçegi',age:'Ýaşy',frame:'Çarçuwa',color:'Reňki',gauge:'Galyňlygy',reel:'Bobina',pack:'Gutuda',thick:'Galyňlygy'}};
+const EU={M:'24.5:39,25:40,25.5:40.5,26:41,26.5:42,27:42.5,27.5:43,28:44,28.5:44.5,29:45,29.5:46,30:46.5',F:'22:36,22.5:36.5,23:37,23.5:38,24:38.5,24.5:39,25:40,25.5:40.5,26:41,26.5:42',K:'18.5:31,19:32,19.5:33,20:33.5,20.5:34,21:35,21.5:35.5,22:36,22.5:36.5,23:37'};
 let L='ru',m=1,c='all',w='',b='',cur=null,last=null;
 try{L=localStorage.ttmLang==='tm'?'tm':'ru'}catch{}
 const t=k=>T[L][k],nm=p=>L==='tm'&&p.nameTm||p.name,full=p=>p.brand+' '+nm(p),telOf=x=>'tel:'+x.replace(/[^+\d]/g,''),tel=telOf(S.phone);
 const val=v=>Array.isArray(v)?v[L==='tm'?1:0]:L==='tm'?v.replace(/ г$/,' g').replace(/ мм$/,' mm').replace(/ см²/,' sm²').replace(/ см$/,' sm').replace(/ м$/,' m'):v;
-const FILL=['rush.jpg','headtape.jpg','pa98.jpg','rg.jpg','backpack.jpg','supertape.jpg','speed26-3.jpg'];
-const pic=(p,f,z)=>`<span class="ph">${f?`<img ${FILL.includes(f)?'class="fill"':''} src="img/${e(f)}" alt="${e(full(p))}" ${z?'':'loading="lazy"'}>`:e(t('soon'))}</span>`;
+const FILL=['rush.jpg','rg.jpg','backpack.jpg','supertape.jpg','speed26-3.jpg'];
+const pic=(p,f,z)=>`<span class="ph">${f?`<img ${FILL.includes(f)?'class="fill"':''} src="img/${e(f)}" alt="${e(full(p))}" ${z?'':'loading="lazy"'}>`:e(t('soon'))}${p.isNew&&!z?`<span class="new">${t('nw')}</span>`:''}</span>`;
 const opt=(v,x,s)=>`<option value="${e(v)}"${v===s?' selected':''}>${e(x)}</option>`;
-const brief=p=>[p.spec.weight,p.spec.size,p.spec.head,p.spec.gauge,p.spec.reel,p.spec.pack,p.spec.color].filter(Boolean).slice(0,2).map(val).join(', ');
+const brief=p=>[p.spec.weight,p.cat!=="s"&&p.spec.size,p.spec.head,p.spec.gauge,p.spec.reel,p.spec.pack,p.spec.cap,p.spec.color].filter(Boolean).slice(0,2).map(val).join(', ');
 function list(){
  const base=P.filter(p=>p.stock==!!m),has=k=>base.some(p=>p.cat===k);
  $('mS').setAttribute('aria-pressed',!!m);$('mO').setAttribute('aria-pressed',!m);
@@ -114,11 +150,23 @@ function card(p){
  if(p.img.length>1){g.tabIndex=0;g.onclick=()=>g.scrollTo({left:g.scrollLeft+g.clientWidth*1.5>g.scrollWidth?0:g.scrollLeft+g.clientWidth,behavior:'smooth'})}
  $('buy').onclick=()=>send(`${t(p.price?'hi':'hi2')}\n${full(p)}${p.cat==='s'?'\n'+t('shoe'):''}${link(p)}`,$('sent'));
 }
+const table=([h,c,b])=>`<table>${h?`<caption>${h}</caption>`:''}<tr>${c.map(x=>`<th scope="col">${x}</th>`).join('')}</tr>${(Array.isArray(b)?b:EU[b].split(',').map(x=>x.split(':').map(y=>y.replace('.',',')))).map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+let qa=[];
+function quiz(){const Q=t('q'),kid=qa[0]==='k',S3=[[Q.who,Q.W],kid?[Q.age,Q.A]:[Q.lv,Q.L],kid?[Q.tr,Q.R]:[Q.wt,Q.N]];let n=qa.length;
+ if(kid&&qa[1]===5)n=3;
+ if(n<3){const[h,o]=S3[n];$('qb').innerHTML=`<p class="s">${Q.step} ${n+1} ${Q.of}</p><h2 id="qh" tabindex="-1">${h}</h2><div class="o">${o.map((x,i)=>`<button type="button" data-i="${i}">${x[1]}</button>`).join('')}</div>${n?`<button class="bk" type="button" data-back>← ${L==='tm'?'Yza':'Назад'}</button>`:''}`;
+  $('qb').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{qa.push(o[b.dataset.i][0]);quiz()});const b=$('qb').querySelector('[data-back]');if(b)b.onclick=()=>{qa.pop();quiz()}}
+ else{const F=P.filter(p=>p.fit),a=qa[1],z=qa[2];
+  const r=(kid?F.filter(p=>p.fit.k&&p.fit.k[0]<=a&&a<=p.fit.k[1]).map(p=>[p,p.fit.t===z?0:1]):F.filter(p=>p.fit.l&&p.fit.l.includes(a)).map(p=>{const i=p.fit.w.indexOf(z);return[p,(i<0?9:i)-(p.stock?.1:0)]})).sort((x,y)=>x[1]-y[1]).slice(0,3).map(x=>x[0]);
+  $('qb').innerHTML=`<h2 id="qh" tabindex="-1">${r.length?Q.res:t('r')}</h2>${r.length?'':`<p>${Q.none}</p>`}<div class="o">${r.map(p=>`<button type="button" class="r" data-id="${e(p.id)}">${pic({...p,isNew:0},p.img[0])}<span><small>${e(p.brand)}</small><b>${e(nm(p))}</b><i>${e([p.spec.size,p.spec.weight].filter(Boolean).map(val).join(', '))}</i><i>${t(p.stock?'stock':'order')}</i></span></button>`).join('')}</div>${r.length?`<p class="s" style="margin-top:14px">${Q.tip}</p>`:`<button class="go" id="qs" type="button" style="width:100%">${Q.ask}</button><p id="qm" role="status"></p>`}<button class="bk" type="button" data-again>${Q.again}</button>`;
+  $('qb').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{$('q').close();location.hash=b.dataset.id});$('qb').querySelector('[data-again]').onclick=()=>{qa=[];quiz()};if($('qs'))$('qs').onclick=()=>send(Q.msg,$('qm'))}
+ $('q').scrollTop=0;$('qh').focus({preventScroll:true})}
 async function send(x,o){let ok=1;try{await navigator.clipboard.writeText(x)}catch{ok=0}
  o.hidden=false;o.innerHTML=`<b>${t(ok?'copied':'manual')} ${e(S.phone)}</b><pre>${e(x)}</pre>`;o.scrollIntoView({block:'nearest'})}
 function text(){document.documentElement.lang=L==='tm'?'tk':'ru';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
- for(const k of['ru','tm'])$(k).setAttribute('aria-pressed',k===L);$('x').ariaLabel=t('close');$('model').placeholder=t('ph');$('model').ariaLabel=t('anyH');$('who').ariaLabel=t('whoAll');$('brand').ariaLabel=t('brAll');
- $('how').innerHTML=t('how').map(([a,z])=>`<li><b>${a}</b>${z}</li>`).join('');document.querySelectorAll('[data-tel]').forEach(n=>{const x=S[n.dataset.tel];n.href=telOf(x);n.textContent=x});$('am').textContent='';list();if(cur)card(cur)}
+ for(const k of['ru','tm'])$(k).setAttribute('aria-pressed',k===L);$('x').ariaLabel=$('qx').ariaLabel=t('close');$('model').placeholder=t('ph');$('model').ariaLabel=t('anyH');$('who').ariaLabel=t('whoAll');$('brand').ariaLabel=t('brAll');
+ $('how').innerHTML=t('how').map(([a,z])=>`<li><b>${a}</b>${z}</li>`).join('');document.querySelectorAll('[data-tel]').forEach(n=>{const x=S[n.dataset.tel];n.href=telOf(x);n.textContent=x});$('am').textContent=$('stM').textContent='';$('abP').innerHTML=t('ab').map(x=>`<p>${x}</p>`).join('');
+ const op=[...document.querySelectorAll('#sz details')].map(d=>d.open);$('sz').innerHTML=t('sz').map(([h,x,b],i)=>`<details${op[i]?' open':''}><summary>${h}</summary><p>${x}</p><div class="tw">${b.map(table).join('')}</div></details>`).join('');list();if(cur)card(cur)}
 function route(){const p=P.find(p=>p.id===location.hash.slice(1));if(p){cur=p;m=+p.stock;list();card(p);if(!$('d').open)$('d').showModal();$('d').scrollTop=0}else if($('d').open)$('d').close()}
 const close=()=>{$('d').close()};
 $('d').addEventListener('close',()=>{cur=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
@@ -128,6 +176,7 @@ $('cats').onclick=v=>{const n=v.target.closest('[data-c]');if(n){c=n.dataset.c;l
 $('mS').onclick=()=>{m=1;list()};$('mO').onclick=()=>{m=0;list()};
 $('who').onchange=v=>{w=v.target.value;list()};$('brand').onchange=v=>{b=v.target.value;list()};
 for(const k of['ru','tm'])$(k).onclick=()=>{L=k;try{localStorage.ttmLang=k}catch{}text()};
+$('pick').onclick=()=>{qa=[];$('q').showModal();quiz()};$('qx').onclick=()=>$('q').close();$('q').onclick=v=>{if(v.target===$('q'))$('q').close()};$('stB').onclick=()=>send(t('stMsg'),$('stM'));
 $('af').onsubmit=v=>{v.preventDefault();const x=$('model').value.trim();if(!x){$('model').focus();return}send(`${t('hi2')}\n${x}`,$('am'))};
 addEventListener('hashchange',route);
 const start=d=>{if(d&&d.L){L=d.L;m=d.m;c=d.c;w=d.w;b=d.b;$('model').value=d.x||''}text();route()},hot=window.claude?.hot;
