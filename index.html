@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Магазин TennisTM</title>
+<meta name="claude:search" content="Витрина теннисного магазина TennisTM на русском и туркменском: ракетки, кроссовки, струны, мячи и аксессуары в наличии и под заказ. Посетитель фильтрует товары, открывает карточку с параметрами и копирует текст заказа. Терракотовый корт, белые карточки, жёлтый мяч. Интернет-магазин, каталог.">
+<meta name="description" content="Ракетки, кроссовки, струны и мячи в Ашхабаде. В наличии и под заказ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Onest;src:url(font/onest-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(font/onest-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:Onest;src:url(font/onest-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA}
+:root{color-scheme:light;--clay:#bf4a25;--deep:#7d2b12;--ink:#2a130b;--mut:#6f5349;--ball:#e2ef3f;--tint:#fbeee8;--line:#ecd3c8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Onest,Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
+:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+[hidden]{display:none!important}
+header{position:relative;overflow:hidden;background:var(--clay);color:#fff}
+header>svg{position:absolute;right:0;top:0;width:58%;height:100%}
+.in{position:relative;max-width:1160px;margin:auto;padding-inline:max(4vw,16px)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.lang{display:flex;background:#0003;border-radius:22px;padding:3px}
+.lang button{border:0;background:none;color:#fff;min-width:48px;height:40px;border-radius:20px;font-weight:600}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:clamp(48px,9vw,96px) 0 10px;max-width:12ch;text-wrap:balance}
+header p{margin:0 0 22px;max-width:34ch;font-size:17px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;padding-bottom:24px}
+.modes button{border:0;border-radius:14px;padding:14px 16px;text-align:left;background:#fff;color:var(--ink);min-height:76px;line-height:1.25}
+.modes b{display:block;font-size:19px}.modes span{font-size:14px;color:var(--mut)}
+.modes button[aria-pressed=true]{background:var(--ball)}.modes button[aria-pressed=true] span{color:var(--ink)}
+.filt{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.chips button{flex:none;border:0;background:var(--tint);border-radius:22px;height:44px;padding:0 16px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sel{display:flex;gap:8px;padding-block:16px 4px;align-items:center;flex-wrap:wrap}
+select,input{height:44px;border:1px solid #c9a596;border-radius:10px;background:#fff;padding:0 12px}
+#n{color:var(--mut);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:22px 14px;padding-block:14px 48px}
+.card{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column}
+.ph{position:relative;display:grid;place-items:center;aspect-ratio:1;background:#f4f4f4;border-radius:14px;overflow:hidden;width:100%;color:var(--mut);font-size:14px;text-align:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:8%}.ph img.fill{object-fit:cover;padding:0}
+.card small,.br{color:var(--mut);font-size:14px;margin-top:10px;display:block}.card b{font-size:17px;line-height:1.25}
+.card i{font-style:normal;font-size:14px;color:var(--mut);margin-top:2px}.card u{text-decoration:none;font-weight:700;color:var(--clay);margin-top:6px}
+.empty{grid-column:1/-1;background:var(--tint);border-radius:14px;padding:24px}
+.any{background:var(--clay);color:#fff}.any .in{padding-block:36px;display:grid;gap:22px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.any p{margin:0}.any form{display:grid;gap:10px;align-content:center}.any input{border:0;height:52px;color:var(--ink);width:100%}
+.go{border:0;border-radius:12px;min-height:52px;padding:0 20px;background:var(--ball);color:var(--ink);font-weight:700;display:grid;place-items:center;text-decoration:none;text-align:center}
+.how{padding-block:40px}.how ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:20px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.how li{border-top:3px solid var(--clay);padding-top:12px}.how b{display:block;font-size:19px;margin-bottom:2px}
+footer{background:var(--deep);color:#fff}footer .in{padding-block:36px 44px}footer a.tel{display:inline-block;color:#fff;font-size:clamp(26px,7vw,38px);font-weight:800;letter-spacing:-.02em;padding-block:6px}footer p{margin:0}
+dialog{border:0;padding:0;width:min(880px,100%);max-width:100%;max-height:94dvh;border-radius:18px;color:var(--ink);overflow:auto}
+dialog::backdrop{background:#2a130bb0}
+@media(max-width:760px){header>svg{width:100%;height:150px;top:46px}h1{margin-top:150px}header>.in>p{margin-bottom:16px}}
+@media(max-width:640px){dialog{margin:auto 0 0;border-radius:18px 18px 0 0}}
+.pd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#f4f4f4}.gal .ph{flex:0 0 100%;scroll-snap-align:center;border-radius:0;aspect-ratio:auto;height:34dvh}
+@media(min-width:641px){.gal .ph{height:100%;min-height:440px}}
+.dots{position:absolute;top:18px;left:18px;background:#fff;border-radius:14px;padding:3px 10px;font-size:14px;z-index:1}.pd{position:relative}
+.tx{padding:18px 20px 22px}.tx h2{font-size:26px}.tx .br{margin:0}
+.st{display:inline-block;background:var(--tint);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}.st.y{background:var(--ball)}
+dl{margin:14px 0;display:grid;grid-template-columns:auto 1fr;gap:0}dt,dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}dt{color:var(--mut);padding-right:20px}dd{font-weight:700;text-align:right}
+.act{display:grid;gap:8px}.act .go{width:100%}.go.alt{background:var(--tint)}
+.x{position:sticky;float:right;top:10px;right:10px;margin:0 10px -44px 0;z-index:1;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:24px;line-height:1;box-shadow:0 1px 6px #0003}
+#sent{margin-top:12px;background:var(--tint);border-radius:12px;padding:12px 14px}#sent pre{margin:8px 0 0;white-space:pre-wrap;font:inherit;user-select:all}
+</style></head><body>
+<header><svg viewBox="0 0 700 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 420 210 96H700V420Z" fill="#d1613b"/><g fill="none" stroke="#fff" stroke-width="8"><path d="M0 420 210 96H700M120 420 296 96M196 280H700"/></g><ellipse cx="500" cy="300" rx="84" ry="14" fill="#5c1d0a" opacity=".45"/><circle cx="482" cy="210" r="78" fill="#e2ef3f"/><path d="M410 180Q482 210 448 280M554 240Q482 210 516 140" stroke="#fff" stroke-width="7" fill="none"/></svg>
+<div class="in"><div class="bar"><span class="logo">TennisTM</span><div class="lang" role="group" aria-label="Язык / Dil"><button id="ru" type="button">RU</button><button id="tm" type="button">TM</button></div></div>
+<h1 data-t="h1"></h1><p data-t="sub"></p>
+<div class="modes"><button id="mS" type="button"><b data-t="stock"></b><span data-t="stockS"></span></button><button id="mO" type="button"><b data-t="order"></b><span data-t="orderS"></span></button></div></div></header>
+<div class="filt"><div class="in chips" id="cats"></div></div>
+<main class="in"><div class="sel"><select id="who"></select><select id="brand"></select><span id="n" role="status"></span></div><div class="grid" id="grid"></div></main>
+<section class="any"><div class="in"><div><h2 data-t="anyH"></h2><p data-t="anyP"></p></div><form id="af"><input id="model" autocomplete="off" maxlength="120"><button class="go" data-t="ask"></button><p id="am" role="status"></p></form></div></section>
+<section class="how in"><h2 data-t="howH"></h2><ol id="how"></ol></section>
+<footer><div class="in"><h2 data-t="ctH"></h2><a class="tel" data-tel></a><p data-t="ctP"></p></div></footer>
+<dialog id="d" aria-labelledby="dn"><button class="x" id="x" type="button">×</button><div class="pd" id="pd"></div></dialog>
+<script src="products.js"></script>
+<script>{
+const S=window.SHOP,P=window.ITEMS,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const T={ru:{h1:'Всё для тенниса в Ашхабаде',sub:'Ракетки, кроссовки, струны и мячи. Передадим в любом месте города.',stock:'В наличии',stockS:'Можно забрать сразу',order:'Под заказ',orderS:`Привезём за ${S.days} дней`,
+all:'Все',r:'Ракетки',s:'Кроссовки',t:'Струны',b:'Мячи',x:'Аксессуары',whoAll:'Взрослым и детям',a:'Взрослым',k:'Детям',brAll:'Все марки',cnt:'Товаров:',price:'Узнать цену',soon:'Фото скоро будет',
+none:'Здесь пока пусто. Посмотрите другой раздел или напишите модель ниже.',anyH:'Не нашли свою модель?',anyP:`Напишите название, и мы узнаем цену. Привезём авиакарго за ${S.days} дней.`,ph:'Например, Wilson Clash 100',ask:'Узнать цену',
+howH:'Как заказать',how:[['Выберите товар','Откройте карточку и посмотрите параметры.'],['Напишите или позвоните','Кнопка в карточке копирует готовый текст для ИМО.'],['Заберите в Ашхабаде','Встретимся там, где вам удобно.']],
+ctH:'Заказы и вопросы',ctP:'Звоните или пишите в ИМО.',buy:'Заказать',call:'Позвонить',close:'Закрыть',copied:'Текст заказа скопирован. Вставьте его в ИМО на номер',manual:'Скопируйте текст и отправьте в ИМО на номер',hi:'Здравствуйте! Хочу заказать:',hi2:'Здравствуйте! Сколько стоит:',shoe:'Мой размер: ',
+weight:'Вес без струн',head:'Голова',balance:'Баланс',pattern:'Струны',length:'Длина',size:'Размер',age:'Возраст',frame:'Рама',color:'Цвет',gauge:'Толщина',reel:'Бобина',pack:'В упаковке',thick:'Толщина'},
+tm:{h1:'Aşgabatda tennis üçin ähli zat',sub:'Raketka, krossowka, kiriş we top. Şäheriň islendik ýerinde gowşurarys.',stock:'Elimizde bar',stockS:'Derrew alyp bolýar',order:'Sargyt bilen',orderS:`${S.days} günde getireris`,
+all:'Hemmesi',r:'Raketkalar',s:'Krossowkalar',t:'Kirişler',b:'Toplar',x:'Esbaplar',whoAll:'Ulular we çagalar',a:'Ulular üçin',k:'Çagalar üçin',brAll:'Ähli markalar',cnt:'Haryt:',price:'Bahasyny soramak',soon:'Surat ýakynda goýlar',
+none:'Bu ýer häzirlikçe boş. Başga bölüme serediň ýa-da aşakda modeli ýazyň.',anyH:'Gözleýän modeliňizi tapmadyňyzmy?',anyP:`Adyny ýazyň, bahasyny anyklarys. Awiakargo bilen ${S.days} günde getireris.`,ph:'Meselem, Wilson Clash 100',ask:'Bahasyny soramak',
+howH:'Nädip sargyt etmeli',how:[['Harydy saýlaň','Kartoçkany açyp, häsiýetlerine serediň.'],['Ýazyň ýa-da jaň ediň','Kartoçkadaky düwme IMO üçin taýýar teksti göçürýär.'],['Aşgabatda alyň','Size amatly ýerde duşuşarys.']],
+ctH:'Sargytlar we soraglar',ctP:'Jaň ediň ýa-da IMO-da ýazyň.',buy:'Sargyt etmek',call:'Jaň etmek',close:'Ýapmak',copied:'Sargydyň teksti göçürildi. Ony IMO-da şu belgä iberiň:',manual:'Teksti göçürip, IMO-da şu belgä iberiň:',hi:'Salam! Sargyt etmek isleýärin:',hi2:'Salam! Bahasy näçe:',shoe:'Ölçegim: ',
+weight:'Agramy (kirişsiz)',head:'Kellesi',balance:'Balans',pattern:'Kirişler',length:'Uzynlygy',size:'Ölçegi',age:'Ýaşy',frame:'Çarçuwa',color:'Reňki',gauge:'Galyňlygy',reel:'Bobina',pack:'Gutuda',thick:'Galyňlygy'}};
+let L='ru',m=1,c='all',w='',b='',cur=null,last=null;
+try{L=localStorage.ttmLang==='tm'?'tm':'ru'}catch{}
+const t=k=>T[L][k],nm=p=>L==='tm'&&p.nameTm||p.name,full=p=>p.brand+' '+nm(p),tel='tel:'+S.phone.replace(/[^+\d]/g,'');
+const val=v=>Array.isArray(v)?v[L==='tm'?1:0]:L==='tm'?v.replace(/ г$/,' g').replace(/ мм$/,' mm').replace(/ см²/,' sm²').replace(/ см$/,' sm').replace(/ м$/,' m'):v;
+const FILL=['rush.jpg','headtape.jpg','pa98.jpg','rg.jpg','backpack.jpg','supertape.jpg','speed26-3.jpg'];
+const pic=(p,f,z)=>`<span class="ph">${f?`<img ${FILL.includes(f)?'class="fill"':''} src="img/${e(f)}" alt="${e(full(p))}" ${z?'':'loading="lazy"'}>`:e(t('soon'))}</span>`;
+const opt=(v,x,s)=>`<option value="${e(v)}"${v===s?' selected':''}>${e(x)}</option>`;
+const brief=p=>[p.spec.weight,p.spec.size,p.spec.head,p.spec.gauge,p.spec.reel,p.spec.pack,p.spec.color].filter(Boolean).slice(0,2).map(val).join(', ');
+function list(){
+ const base=P.filter(p=>p.stock==!!m),has=k=>base.some(p=>p.cat===k);
+ $('mS').setAttribute('aria-pressed',!!m);$('mO').setAttribute('aria-pressed',!m);
+ if(c!=='all'&&!has(c))c='all';
+ $('cats').innerHTML=['all','r','s','t','b','x'].filter(k=>k==='all'||has(k)).map(k=>`<button type="button" data-c="${k}" aria-pressed="${k===c}">${t(k)}</button>`).join('');
+ const br=[...new Set(base.map(p=>p.brand))].sort();if(!br.includes(b))b='';
+ $('who').innerHTML=opt('',t('whoAll'),w)+opt('a',t('a'),w)+opt('k',t('k'),w);$('brand').innerHTML=opt('',t('brAll'),b)+br.map(x=>opt(x,x,b)).join('');
+ const r=base.filter(p=>(c==='all'||p.cat===c)&&(!w||!p.who||p.who===w)&&(!b||p.brand===b));
+ $('n').textContent=t('cnt')+' '+r.length;
+ $('grid').innerHTML=r.map(p=>`<button type="button" class="card" data-id="${e(p.id)}">${pic(p,p.img[0])}<small>${e(p.brand)}</small><b>${e(nm(p))}</b><i>${e(brief(p))}</i><u>${e(p.price||t('price'))}</u></button>`).join('')||`<p class="empty">${t('none')}</p>`;
+}
+const link=p=>location.protocol==='https:'&&!/claude/.test(location.hostname)?'\n'+location.origin+location.pathname+'#'+p.id:'';
+function card(p){
+ $('pd').innerHTML=`<div class="gal">${(p.img.length?p.img:['']).map(f=>pic(p,f,1)).join('')}</div>${p.img.length>1?`<span class="dots" id="dots">1 / ${p.img.length}</span>`:''}<div class="tx"><span class="st ${p.stock?'y':''}">${p.stock?t('stock'):t('order')+', '+t('orderS').toLowerCase()}</span><p class="br" style="margin-top:12px">${e(p.brand)}</p><h2 id="dn">${e(nm(p))}</h2><p style="margin:0">${e(L==='tm'?p.tm:p.ru)}</p>
+<dl>${Object.entries(p.spec).map(([k,v])=>`<dt>${t(k)}</dt><dd>${e(val(v))}</dd>`).join('')}</dl><div class="act">${p.price?`<b style="font-size:24px">${e(p.price)}</b>`:''}<button class="go" id="buy" type="button">${t(p.price?'buy':'price')}</button><a class="go alt" href="${tel}">${t('call')} ${e(S.phone)}</a></div><div id="sent" role="status" hidden></div></div>`;
+ const g=$('pd').firstElementChild;g.onscroll=()=>{if($('dots'))$('dots').textContent=Math.round(g.scrollLeft/g.clientWidth)+1+' / '+p.img.length};
+ if(p.img.length>1){g.tabIndex=0;g.onclick=()=>g.scrollTo({left:g.scrollLeft+g.clientWidth*1.5>g.scrollWidth?0:g.scrollLeft+g.clientWidth,behavior:'smooth'})}
+ $('buy').onclick=()=>send(`${t(p.price?'hi':'hi2')}\n${full(p)}${p.cat==='s'?'\n'+t('shoe'):''}${link(p)}`,$('sent'));
+}
+async function send(x,o){let ok=1;try{await navigator.clipboard.writeText(x)}catch{ok=0}
+ o.hidden=false;o.innerHTML=`<b>${t(ok?'copied':'manual')} ${e(S.phone)}</b><pre>${e(x)}</pre>`;o.scrollIntoView({block:'nearest'})}
+function text(){document.documentElement.lang=L==='tm'?'tk':'ru';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+ for(const k of['ru','tm'])$(k).setAttribute('aria-pressed',k===L);$('x').ariaLabel=t('close');$('model').placeholder=t('ph');$('model').ariaLabel=t('anyH');$('who').ariaLabel=t('whoAll');$('brand').ariaLabel=t('brAll');
+ $('how').innerHTML=t('how').map(([a,z])=>`<li><b>${a}</b>${z}</li>`).join('');document.querySelectorAll('[data-tel]').forEach(n=>{n.href=tel;n.textContent=S.phone});$('am').textContent='';list();if(cur)card(cur)}
+function route(){const p=P.find(p=>p.id===location.hash.slice(1));if(p){cur=p;m=+p.stock;list();card(p);if(!$('d').open)$('d').showModal();$('d').scrollTop=0}else if($('d').open)$('d').close()}
+const close=()=>{$('d').close()};
+$('d').addEventListener('close',()=>{cur=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+$('x').onclick=close;$('d').onclick=v=>{if(v.target===$('d'))close()};
+$('grid').onclick=v=>{const n=v.target.closest('[data-id]');if(n)location.hash=n.dataset.id};
+$('cats').onclick=v=>{const n=v.target.closest('[data-c]');if(n){c=n.dataset.c;list()}};
+$('mS').onclick=()=>{m=1;list()};$('mO').onclick=()=>{m=0;list()};
+$('who').onchange=v=>{w=v.target.value;list()};$('brand').onchange=v=>{b=v.target.value;list()};
+for(const k of['ru','tm'])$(k).onclick=()=>{L=k;try{localStorage.ttmLang=k}catch{}text()};
+$('af').onsubmit=v=>{v.preventDefault();const x=$('model').value.trim();if(!x){$('model').focus();return}send(`${t('hi2')}\n${x}`,$('am'))};
+addEventListener('hashchange',route);
+const start=d=>{if(d&&d.L){L=d.L;m=d.m;c=d.c;w=d.w;b=d.b;$('model').value=d.x||''}text();route()},hot=window.claude?.hot;
+hot?.snapshot?.(()=>({L,m,c,w,b,x:$('model').value}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
