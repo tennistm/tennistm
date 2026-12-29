@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Магазин TennisTM</title>
 <meta name="claude:search" content="Витрина теннисного магазина TennisTM на русском и туркменском: ракетки, кроссовки, струны, мячи и аксессуары в наличии и под заказ. Посетитель фильтрует товары, открывает карточку с параметрами и копирует текст заказа. Терракотовый корт, белые карточки, жёлтый мяч. Интернет-магазин, каталог.">
-<meta name="description" content="Ракетки, кроссовки, струны и мячи в Ашхабаде. В наличии и под заказ.">
+<meta name="description" content="Ракетки, кроссовки, струны и мячи с доставкой по Туркменистану. В наличии и под заказ.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Onest;src:url(font/onest-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -75,16 +75,16 @@ dl{margin:14px 0;display:grid;grid-template-columns:auto 1fr;gap:0}dt,dd{margin:
 <script src="products.js?v=20261229b"></script>
 <script>{
 const S=window.SHOP,P=window.ITEMS,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const T={ru:{h1:'Всё для тенниса',sub:'Ракетки, кроссовки, струны и мячи. Передадим в любом месте города.',stock:'В наличии',stockS:'Можно забрать сразу',order:'Под заказ',orderS:`Привезём за ${S.days} дней`,
+const T={ru:{h1:'Всё для тенниса',sub:'Ракетки, кроссовки, струны и мячи. В Ашхабаде встретимся, в другие города отправим.',stock:'В наличии',stockS:'Можно забрать сразу',order:'Под заказ',orderS:`Привезём за ${S.days} дней`,
 all:'Все',r:'Ракетки',s:'Кроссовки',t:'Струны',b:'Мячи',x:'Аксессуары',whoAll:'Взрослым и детям',a:'Взрослым',k:'Детям',brAll:'Все марки',cnt:'Товаров:',price:'Узнать цену',soon:'Фото скоро будет',
 none:'Здесь пока пусто. Посмотрите другой раздел или напишите модель ниже.',anyH:'Не нашли свою модель?',anyP:`Напишите название, и мы узнаем цену. Привезём авиакарго за ${S.days} дней.`,ph:'Например, Wilson Clash 100',ask:'Узнать цену',
-howH:'Как заказать',how:[['Выберите товар','Откройте карточку и посмотрите параметры.'],['Напишите или позвоните','Кнопка в карточке копирует готовый текст для ИМО.'],['Заберите в Ашхабаде','Встретимся там, где вам удобно.']],
+howH:'Как заказать',how:[['Выберите товар','Откройте карточку и посмотрите параметры.'],['Напишите или позвоните','Кнопка в карточке копирует готовый текст для ИМО.'],['Получите заказ','В Ашхабаде встретимся там, где вам удобно. В другие города Туркменистана отправим, доставка оплачивается отдельно.']],
 ctH:'Заказы и вопросы',mgr:'Менеджер по продажам',ctP:'Поможет выбрать товар и назовёт цену. Звоните или пишите в ИМО.',coH:'Сотрудничество',coP:'Для магазинов, клубов и тренеров.',buy:'Заказать',call:'Позвонить',close:'Закрыть',copied:'Текст заказа скопирован. Вставьте его в ИМО на номер',manual:'Скопируйте текст и отправьте в ИМО на номер',hi:'Здравствуйте! Хочу заказать:',hi2:'Здравствуйте! Сколько стоит:',shoe:'Мой размер: ',
 weight:'Вес без струн',head:'Голова',balance:'Баланс',pattern:'Струны',length:'Длина',size:'Размер',age:'Возраст',frame:'Рама',color:'Цвет',gauge:'Толщина',reel:'Бобина',pack:'В упаковке',thick:'Толщина'},
-tm:{h1:'Tennis üçin ähli zat',sub:'Raketka, krossowka, kiriş we top. Şäheriň islendik ýerinde gowşurarys.',stock:'Elimizde bar',stockS:'Derrew alyp bolýar',order:'Sargyt bilen',orderS:`${S.days} günde getireris`,
+tm:{h1:'Tennis üçin ähli zat',sub:'Raketka, krossowka, kiriş we top. Aşgabatda duşuşarys, beýleki şäherlere ibereris.',stock:'Elimizde bar',stockS:'Derrew alyp bolýar',order:'Sargyt bilen',orderS:`${S.days} günde getireris`,
 all:'Hemmesi',r:'Raketkalar',s:'Krossowkalar',t:'Kirişler',b:'Toplar',x:'Esbaplar',whoAll:'Ulular we çagalar',a:'Ulular üçin',k:'Çagalar üçin',brAll:'Ähli markalar',cnt:'Haryt:',price:'Bahasyny soramak',soon:'Surat ýakynda goýlar',
 none:'Bu ýer häzirlikçe boş. Başga bölüme serediň ýa-da aşakda modeli ýazyň.',anyH:'Gözleýän modeliňizi tapmadyňyzmy?',anyP:`Adyny ýazyň, bahasyny anyklarys. Awiakargo bilen ${S.days} günde getireris.`,ph:'Meselem, Wilson Clash 100',ask:'Bahasyny soramak',
-howH:'Nädip sargyt etmeli',how:[['Harydy saýlaň','Kartoçkany açyp, häsiýetlerine serediň.'],['Ýazyň ýa-da jaň ediň','Kartoçkadaky düwme IMO üçin taýýar teksti göçürýär.'],['Aşgabatda alyň','Size amatly ýerde duşuşarys.']],
+howH:'Nädip sargyt etmeli',how:[['Harydy saýlaň','Kartoçkany açyp, häsiýetlerine serediň.'],['Ýazyň ýa-da jaň ediň','Kartoçkadaky düwme IMO üçin taýýar teksti göçürýär.'],['Sargydyňyzy alyň','Aşgabatda size amatly ýerde duşuşarys. Türkmenistanyň beýleki şäherlerine ibereris, eltip bermek aýratyn tölenýär.']],
 ctH:'Sargytlar we soraglar',mgr:'Satuw menejeri',ctP:'Haryt saýlamaga kömek eder we bahasyny aýdar. Jaň ediň ýa-da IMO-da ýazyň.',coH:'Hyzmatdaşlyk',coP:'Dükanlar, klublar we tälimçiler üçin.',buy:'Sargyt etmek',call:'Jaň etmek',close:'Ýapmak',copied:'Sargydyň teksti göçürildi. Ony IMO-da şu belgä iberiň:',manual:'Teksti göçürip, IMO-da şu belgä iberiň:',hi:'Salam! Sargyt etmek isleýärin:',hi2:'Salam! Bahasy näçe:',shoe:'Ölçegim: ',
 weight:'Agramy (kirişsiz)',head:'Kellesi',balance:'Balans',pattern:'Kirişler',length:'Uzynlygy',size:'Ölçegi',age:'Ýaşy',frame:'Çarçuwa',color:'Reňki',gauge:'Galyňlygy',reel:'Bobina',pack:'Gutuda',thick:'Galyňlygy'}};
 let L='ru',m=1,c='all',w='',b='',cur=null,last=null;
