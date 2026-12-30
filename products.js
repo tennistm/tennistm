@@ -6,7 +6,7 @@
 // phone: менеджер по продажам (заказы и цены)
 // fit: для подбора ракетки. Взрослые: l уровень 1–3, w сильные стороны по порядку (p сила, c контроль, s вращение, l лёгкость).
 //      Дети: k возраст от и до, t: 0 начинает, 1 уже тренируется.  isNew: true = метка «Новинка»
-window.SHOP = { name: "TennisTM", phone: "+993 65 50 10 21", days: 10 };
+window.SHOP = { name: "TennisTM", phone: "+993 65 50 10 21" };
 window.ITEMS = [
  // ---------- В наличии (временный список, проверить перед открытием) ----------
  {id:"wilson-blade-98-v10", stock:true, price:"", cat:"r", who:"a", brand:"Wilson", name:"Blade 98 18x20 V10", img:["blade98-1.jpg","blade98-2.jpg","blade98-3.jpg"],
